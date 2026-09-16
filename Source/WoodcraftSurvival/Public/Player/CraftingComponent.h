@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Crafting/CraftingRecipeDefinition.h"
+#include "Crafting/Movements/CircleAlternateCraftMovement.h"
 #include "Components/ActorComponent.h"
 #include "InputActionValue.h"
 #include "CraftingComponent.generated.h"
@@ -38,6 +39,7 @@ struct FCraftingSession
 	float IntroEndTime = 0.f;
 	float AccumulatedWork = 0.f;
 	bool bMotionStarted = false;
+	FCircleAlternateState CircleState;
 
 	UPROPERTY()
 	TObjectPtr<UAnimMontage> PlayingMontage;
@@ -160,6 +162,7 @@ private:
 	void StopStageMontage();
 	void TickStageClock();
 	void TickGrindActive(float DeltaTime);
+	void TickCircleAlternate(float DeltaTime);
 	void ApplyStagePresentation(const FCraftStage& Stage);
 	void RestoreBoundItemVisibility();
 	void EndCraftMotionBothHands();

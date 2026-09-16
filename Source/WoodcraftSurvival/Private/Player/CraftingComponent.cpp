@@ -81,6 +81,8 @@ void UCraftingComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	if (Session.bIntroActive) return;
 
 	TickGrindActive(DeltaTime);
+	if (!IsSessionActive()) return;
+	TickCircleAlternate(DeltaTime);
 }
 
 bool UCraftingComponent::IsSessionActive() const
@@ -369,6 +371,7 @@ void UCraftingComponent::ApplyStage(int32 StageIndex)
 	Session.Progress = 0.f;
 	Session.AccumulatedWork = 0.f;
 	Session.bMotionStarted = false;
+	Session.CircleState = FCircleAlternateState();
 	Session.IntroEndTime = 0.f;
 	Session.bIntroActive = !Stage->Montage.IsNull();
 
@@ -976,6 +979,72 @@ void UCraftingComponent::TickGrindActive(float DeltaTime)
 				0,
 				1.f);
 		}
+	}
+
+	if (Session.Progress >= 1.f)
+	{
+		CompleteCurrentStage();
+	}
+}
+
+void UCraftingComponent::TickCircleAlternate(float DeltaTime)
+{
+	(void)DeltaTime;
+	if (!HeldItems || !Session.Recipe) return;
+
+	const UCircleAlternateCraftMovement* Twist =
+		Session.Recipe->FindMove<UCircleAlternateCraftMovement>(Session.Phase);
+	if (!Twist) return;
+
+	const FCraftStage* Stage = Session.Recipe->GetStage(Session.Phase);
+	if (!Stage) return;
+
+	if (!Session.bMotionStarted)
+	{
+		HeldItems->BeginCraftMotion(EHand::Left, Twist->PlantedLinearStrength, Twist->PlantedAngularStrength);
+		HeldItems->SetCraftAxisLocks(EHand::Left, true, true, true);
+		HeldItems->BeginCraftMotion(EHand::Right, Twist->PlantedLinearStrength, Twist->PlantedAngularStrength);
+		HeldItems->SetCraftAxisLocks(EHand::Right, true, true, true);
+		Session.bMotionStarted = true;
+	}
+
+	const FVector2D Pointer = CraftPointer;
+	CraftPointer = FVector2D::ZeroVector;
+
+	const float AcceptedRadians = Twist->EvaluateSlice(Pointer, Session.CircleState);
+	const float Slice = FMath::Max(Twist->SliceRadians, 0.1f);
+	Session.AccumulatedWork += AcceptedRadians / Slice;
+
+	const float Required = FMath::Max(Stage->WorkRequired, 0.01f);
+	Session.Progress = FMath::Clamp(Session.AccumulatedWork / Required, 0.f, 1.f);
+
+	if (UFPArmsAnimInstance* ArmsAnim = HeldItems->GetArmsAnimInstance())
+	{
+		if (Session.PlayingMontage)
+		{
+			const float Length = Session.PlayingMontage->GetPlayLength();
+			const float Alpha = Twist->GetSliceAlpha(Session.CircleState);
+			const float T = (Session.CircleState.SliceSign < 0)
+				? FMath::Lerp(Session.IntroEndTime, Length, Alpha)
+				: FMath::Lerp(Length, Session.IntroEndTime, Alpha);
+			ArmsAnim->Montage_SetPosition(Session.PlayingMontage, T);
+			ArmsAnim->Montage_SetPlayRate(Session.PlayingMontage, 0.f);
+		}
+	}
+
+	UpdateDebugPrompt();
+
+	if (GbDebugCraft && GEngine && AcceptedRadians > 0.f)
+	{
+		GEngine->AddOnScreenDebugMessage(
+			8202,
+			0.35f,
+			FColor::Cyan,
+			FString::Printf(
+				TEXT("Twist slice %s  a=%.2f  P=%.2f"),
+				Session.CircleState.SliceSign < 0 ? TEXT("CW") : TEXT("CCW"),
+				Twist->GetSliceAlpha(Session.CircleState),
+				Session.Progress));
 	}
 
 	if (Session.Progress >= 1.f)
