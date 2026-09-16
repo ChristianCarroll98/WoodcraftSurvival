@@ -217,6 +217,18 @@ bool UHeldItemsComponent::IsCraftMotionActive(EHand Hand) const
 	return GetHandState(Hand).bCraftMotion;
 }
 
+void UHeldItemsComponent::SetGripIKEnabled(EHand Hand, bool bEnabled)
+{
+	if (Hand == EHand::None) return;
+	GetHandState(Hand).bGripIK = bEnabled;
+}
+
+bool UHeldItemsComponent::IsGripIKEnabled(EHand Hand) const
+{
+	if (Hand == EHand::None) return false;
+	return GetHandState(Hand).bGripIK;
+}
+
 EHand UHeldItemsComponent::GetIsHoldingTwoHanded() const
 {
 	AItemActor* LeftItem = GetHeldItem(EHand::Left);
@@ -248,11 +260,16 @@ EHand UHeldItemsComponent::GetIsHoldingTwoHanded() const
 	return EHand::None;
 }
 
-void UHeldItemsComponent::GetGripTransforms(FTransform& OutGripTransformLeft,
-		FTransform& OutGripTransformRight) const
+void UHeldItemsComponent::GetGripTransforms(
+	FTransform& OutGripTransformLeft,
+	bool& bOutGripIKLeft,
+	FTransform& OutGripTransformRight,
+	bool& bOutGripIKRight) const
 {
 	OutGripTransformLeft = GetGripTransform(EHand::Left);
+	bOutGripIKLeft = HandLeft.bGripIK;
 	OutGripTransformRight = GetGripTransform(EHand::Right);
+	bOutGripIKRight = HandRight.bGripIK;
 }
 
 void UHeldItemsComponent::CompletePickup(EHand Hand)

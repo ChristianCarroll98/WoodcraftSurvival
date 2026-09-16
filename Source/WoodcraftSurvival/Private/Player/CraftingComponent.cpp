@@ -372,6 +372,12 @@ void UCraftingComponent::ApplyStage(int32 StageIndex)
 	Session.IntroEndTime = 0.f;
 	Session.bIntroActive = !Stage->Montage.IsNull();
 
+	if (HeldItems)
+	{
+		HeldItems->SetGripIKEnabled(EHand::Left, Stage->bGripIK_Left);
+		HeldItems->SetGripIKEnabled(EHand::Right, Stage->bGripIK_Right);
+	}
+
 	ApplyStagePresentation(*Stage);
 	PlayStageMontage(*Stage);
 
@@ -611,6 +617,11 @@ void UCraftingComponent::EndSession()
 	EndCraftMotionBothHands();
 	StopStageMontage();
 	RestoreBoundItemVisibility();
+	if (HeldItems)
+	{
+		HeldItems->SetGripIKEnabled(EHand::Left, true);
+		HeldItems->SetGripIKEnabled(EHand::Right, true);
+	}
 	RestoreGroundCraftView();
 	CraftPointer = FVector2D::ZeroVector;
 	Session = FCraftingSession();
