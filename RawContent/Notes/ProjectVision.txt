@@ -3,7 +3,7 @@ Project Vision Document for my UE5.8 crafting/survival/exploration game Woodcraf
 High-level milestone sequence lives in Notes/Roadmap.txt. System implementation docs own architecture and small tasks. Notes/Tasks.txt owns the current cards. ProjectNotes.txt is global reminders and working notes that have no system home.
 
 Main feature header list. Items defined below marked with the same all caps identifier:
-FILE STRUCTURE:   File structure design
+FILE STRUCTURE:   Content/ folder structure design
 PLAYER:           Player input, animations, Physics-based item holding/swinging system using Physics Control Component, player survival considerations like food, water, temperature, illness, status effects, health, stamina, etc.
 UI:               Minimal UI. Items stackable into storage structures and when the player holds stackables.
 ITEM SYSTEM:      C++ based item system including resources, weapons/tools, containers, clothing?
@@ -17,6 +17,8 @@ ENVIRONMENT:      90 day years, 24 minute days, realistic weather systems (rain,
 
 
 FILE STRUCTURE:
+
+This section is Content/ (Unreal editor assets under Content/WoodcraftSurvival/), not Source/. C++ lives under Source/WoodcraftSurvival/Public and Private; the current Source tree snapshot is Notes/ProjectNotes.txt.
 
 The goal is a relatively flat file structure with logical groupings to make navigation easy and intuitive. There is a RawContent top level folder in my repository that stores a WoodcraftSurvival.blend blender file as well as raw pre-import .fbx files for meshes, animations, and also .png files for textures, and .txt notes. The WoodcraftSurvival.blend file has the player mesh and armature, as well as the static meshes for all items. Will discuss items more in detail in item system section. In Content, here is my file system structure with basic desciptions and files or folders ending in /:
 Content/

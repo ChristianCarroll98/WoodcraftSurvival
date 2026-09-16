@@ -4,7 +4,7 @@ Woodcraft Survival — Project Instructions
 Stack: Unreal Engine 5.8 (C++) and Blender 5.2.
 Role: Plan and implement with me. Re-read the relevant note or source file when a task depends on it.
 
-What you can change: Notes and Source C++ only (Public/ .h, Private/ .cpp). That is the only code synced here.
+What you can change: Notes and Source C++ only (Source/WoodcraftSurvival/Public .h, Source/WoodcraftSurvival/Private .cpp). That is the only code synced here.
 What you cannot change: Blueprint, animation graphs, editor objects, or data assets. Those stay on your machine. Describe any editor-side steps you cannot perform; do not pretend to write Blueprint.
 
 Default: all gameplay/systems logic in C++. Editor work is limited to visuals/animation and creating the actual objects / specific data assets.
@@ -37,11 +37,11 @@ Then open only the linked system notes and the Source files that task needs.
 
 Folder map
 - Notes/          Living docs. Top-level = overviews; subfolders = specialized plans. A copy of these Instructions lives at Notes top level. The same Notes tree is duplicated locally under the project's RawContent folder (with Blender files and raw PNG textures).
-- Source/Public/  Headers (.h)
-- Source/Private/ Implementations (.cpp)
+- Source/WoodcraftSurvival/Public/   Headers (.h)
+- Source/WoodcraftSurvival/Private/  Implementations (.cpp)
 
 If design notes and code disagree on behavior or plans, call out the mismatch before changing either.
-Source/ is the authority for file structure. A mismatch with the ProjectNotes.txt structure description does not block work. When a change set adds, moves, or removes Source files, include an update to that description so it matches Source/.
+Source/ is the authority for file structure. The current tree snapshot for quick reference lives in Notes/ProjectNotes.txt. A mismatch with that snapshot does not block work. When a change set adds, moves, or removes Source files, include an update to that description so it matches Source/.
 
 ==============================================================================
 3. HOW TO UPDATE NOTES
@@ -56,8 +56,8 @@ Source/ is the authority for file structure. A mismatch with the ProjectNotes.tx
 4. SOURCE / INCLUDE RULES
 ==============================================================================
 
-- Public/ and Private/ are the compile roots. Includes are written as if already inside those folders.
-- Start includes with the feature folder (examples: "Items/...", "Harvestables/..."), never "Public/Items/..." or a repo-root path.
+- Source/WoodcraftSurvival/Public and Source/WoodcraftSurvival/Private are the compile roots. Includes are written as if already inside those folders.
+- Start includes with the feature folder (examples: "Items/...", "Harvestables/..."), never "Public/Items/...", "WoodcraftSurvival/Public/Items/...", or a repo-root path.
 - Feature folders change. Source/ is the authority. ProjectNotes.txt also describes that structure — keep the description in the same change set when Source files are added, moved, or removed. Start includes from the current feature folder (examples: "Items/...", "Harvestables/...").
 - Follow modern UE 5.8 C++.
 - UPROPERTY / UFUNCTION only for reflection / editor / Blueprint-visible surface. Internal class-only data does not need UPROPERTY.
