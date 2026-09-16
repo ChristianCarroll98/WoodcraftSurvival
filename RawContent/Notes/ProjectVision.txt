@@ -1,6 +1,6 @@
 Project Vision Document for my UE5.8 crafting/survival/exploration game Woodcraft Survival
 
-High-level milestone sequence lives in Notes/Roadmap.txt. System implementation docs own architecture and small tasks. ProjectNotes.txt owns the immediate working list.
+High-level milestone sequence lives in Notes/Roadmap.txt. System implementation docs own architecture and small tasks. Notes/Tasks.txt owns the current cards. ProjectNotes.txt is global reminders and working notes that have no system home.
 
 Main feature header list. Items defined below marked with the same all caps identifier:
 FILE STRUCTURE:   File structure design
@@ -223,7 +223,7 @@ CREATURES:
 
 Categories:
 - Ambient/tiny animals: tiny frogs, bugs, etc that jump or fly away when the player approaches. Fireflies in wetlands and wet clearings as cheap effects or instances; the Marshwisp Spider mimics those lights. Small ambient life should stay cheaper than full Actors.
-- Small game: rabbits, birds, lizards, etc. Small creatures that produce small carcasses when killed and harvested. Rabbits can be captured and/or domesticated over time for a more reliable food source. Giant bugs that can attack sit here: Marshwisp Spider (Notes/CreatureSystem/Creatures/MarshwispSpider.txt) and Thornback (Notes/CreatureSystem/Creatures/Thornback.txt).
+- Small game: rabbits, birds, lizards, etc. Small creatures that produce small carcasses when killed and harvested. Rabbits can be captured and/or domesticated over time for a more reliable food source. Giant bugs that can attack sit here: Marshwisp Spider (Notes/CreatureSystem/Creatures/MarshwispSpider.txt) and Thornback (Notes/CreatureSystem/Creatures/ThornbackCricket.txt).
 - Medium animals: some predators, some prey. Deer, wolves, and a few fantasy creatures such as the dual igniting liquid spitting Salamander that likes to hang around oil/tar pools near Tar Toads (Notes/CreatureSystem/Creatures/FireSalamander.txt).
 - Large animals: Mostly predators, bears, an opportunistic slow predator Tar Toad that spits globs of tar/oil from pools in desert areas to slow prey, and the Desert Wyvern (Notes/CreatureSystem/Creatures/DesertWyvern.txt), an offshoot from the monitor lizard family that evolved flight.
 Detailed design lives in:
@@ -234,7 +234,7 @@ Detailed design lives in:
 - Notes/CreatureSystem/Creatures/DesertWyvern.txt – morphology, AI phases, harvesting notes for the wyvern.
 - Notes/CreatureSystem/Creatures/FireSalamander.txt – seep-locked chemical hunter, Tar Toad mutualism.
 - Notes/CreatureSystem/Creatures/MarshwispSpider.txt – wetland nocturnal lure spider, firefly mimic, Pierce bite + Poisoned.
-- Notes/CreatureSystem/Creatures/Thornback.txt – grassland armored bush cricket, carcass piles, Thornback Carapace → gauntlet / greave.
+- Notes/CreatureSystem/Creatures/ThornbackCricket.txt – grassland armored bush cricket, carcass piles, Thornback Carapace → gauntlet / greave.
 
 Behavior and AI summary: The creature AI system is designed to create a living, reactive world where animals feel like distinct individuals within their species rather than generic enemies. Combat and encounters are intentionally multidimensional—risky and potentially lethal, yet usually avoidable through observation, preparation, stealth, or non-lethal interaction—so that engaging becomes a deliberate, high-reward choice rather than the default. Creatures assess the player and each other through a combination of personality, current state, size, and role, leading to believable decisions: a bold hungry wolf may commit to a fight that a cautious one would abandon, packs form and dissolve dynamically, and larger threats like the wyvern shift tactics based on injury and confidence. The overall intention is to reward player attention and agency while keeping every creature readable, species-true, and performance-friendly, producing emergent moments that feel grounded and memorable instead of scripted or one-dimensional.
 
@@ -247,6 +247,6 @@ Seasons: Affect common weather patterns, also affect temperature and humidity, s
 Biomes and microbiomes: Different areas have different base temperatures, are affected by weather differently, and have unique flora and fauna as well as physical environment features including rock structures, tree types and density, water (lakes, rivers), mountains, etc. Ideally I can generate what biome an area is based on those features such as water proximity and elevation, and nearby mountains and such, but I could do it reverse depending on how UE5.8 works. Some areas like caves, nearby rivers or lakes, or other specific small areas could have microbiome climates with special creatures or plant resources. Not sure how best to implement caves and could wait on that a while.
 
 Detailed look / atmosphere design lives in:
-- Notes/ArtDirection.txt – faceted export, no normal maps, ORM, master materials, surface catalog (fur, sheets, eyes).
+- Notes/ArtDirection.txt – faceted export, Edge normals, ORM, master materials, surface catalog (fur, sheets, eyes).
 - Notes/EnvironmentSystem/WeatherAndAtmosphere.txt – procedural weather, local climate, fog volumes, moon/darkness, Fast vs Fancy lighting quality.
 Creature eyeshine still implemented in Notes/CreatureSystem/CreatureMaterialsAndAppearance.txt; darkness value comes from WeatherAndAtmosphere.

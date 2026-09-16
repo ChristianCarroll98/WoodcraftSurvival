@@ -4,7 +4,7 @@ Woodcraft Survival – Project Roadmap
 Purpose
 - This file is the high-level sequence of milestones. Look here when a task finishes and you need to choose the next slice.
 - System implementation docs (ItemSystem/, HarvestableSystem/, CraftingSystem/, later StructureSystem/, CreatureSystem/) own locked architecture and small tasks for that system.
-- Notes/Tasks.txt owns the current working task cards. ProjectNotes.txt points there and keeps architecture reminders. Do not delete DONE lines from ProjectNotes without confirmation.
+- Notes/Tasks.txt owns the current working task cards. ProjectNotes.txt is global reminders and working notes that have no system home.
 
 Core loop
 Find loose resources → hold and swing a physical tool → harvest a standing resource into items → combine items into a better tool (hands, then a station) → harvest something the previous tool could not → repeat.
@@ -50,6 +50,7 @@ A2. Ground crafting
 - `UCraftingRecipeDefinition` + `UCraftingComponent` (recipe table, snapshot, session, one interpreter). Recipe owns `Stages`.
 - Consume / spawn only through ItemFactory. R / player damage clears the session and leaves the bound items.
 - Hands recipes first: Grind (`DA_Item_Stone`+`DA_Item_Stone` → `DA_Item_SharpenedStone`) then Twist (`DA_Item_PlantFiber`+`DA_Item_PlantFiber` → `DA_Item_Cordage`, presentation SKM).
+- A2.0–A2.3 done (2026-09-06). A2.4 Twist In Progress.
 - Strip after that PoC. Station / Tie / knap / forge / hone: later.
 
 A3. Structure scaffolding + placed Workbench

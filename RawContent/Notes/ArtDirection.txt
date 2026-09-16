@@ -50,7 +50,7 @@ ORM is the roughness / metal / contact tool. Unreal pack:
 - G = Roughness. Primary look channel. High = light dies on the face. Low = tight highlight on that face.
 - B = Metallic. 0 on almost everything. Only real metals (copper, iron, later) go toward 1. Wet leaves and shiny chitin stay dielectric — darker and smoother, not metallic.
 
-Import: sRGB off, compression Masks. ProjectNotes already records this.
+Import: sRGB off, compression Masks.
 
 Author roughness as a readable grayscale first, pack after. Per-part textures are expected (head vs handle, stem vs leaf).
 

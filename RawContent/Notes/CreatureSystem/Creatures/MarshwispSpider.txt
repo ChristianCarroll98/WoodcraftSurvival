@@ -2,7 +2,7 @@
 *Woodcraft Survival – UE 5.8 / Blender 5.2*
 *(Created 2026-09-04)*
 
-Species-specific reference for the Marshwisp Spider, a wetland nocturnal lure predator. Sits alongside `Wolf.txt`, `DesertWyvern.txt`, `FireSalamander.txt`, and `Thornback.txt`.
+Species-specific reference for the Marshwisp Spider, a wetland nocturnal lure predator. Sits alongside `Wolf.txt`, `DesertWyvern.txt`, `FireSalamander.txt`, and `ThornbackCricket.txt`.
 
 Related:
 - `../CreatureAISystemDefinition.txt`

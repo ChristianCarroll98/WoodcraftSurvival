@@ -1,5 +1,5 @@
 **Crafting System – Definition**
-*(Updated 2026-09-03. Authority for how crafting works. Minigame catalog in §11. Fidelity + A2 build order in §16. TwoHanded slot: ItemAnimationPipeline §6.2.)*
+*(Updated 2026-09-16. Authority for how crafting works. Minigame catalog in §11. Fidelity + A2 build order in §16. TwoHanded slot: ItemAnimationPipeline §6.2. Visibility notify: ItemAnimationPipeline.)*
 
 ProjectVision.txt keeps the short system blurb and a link here. Item durability, hold/place, and factory rules stay in ItemSystemImplementation.txt. Station actors and sockets stay in the Structure system; this file only states what crafting needs from a station.
 
@@ -482,6 +482,7 @@ Engage is per movement class. GrindActive is always in contact. GrindPassive cli
 - One recipe DA. Engage-from-layout + TwoHanded Mirror when the stalk is Right: After Core Loop, after this craft plays.
 - Engage = grip a fiber strip. Valid pull of length `D` along the stalk axis adds progress.
 - Success: consume stalk, spawn Plant Fiber. Wood Scraps / Kindling: fire system.
+- Peel SKM authoring (Spline IK + hooks): ProjectNotes.
 
 **Tie** — three stages, workbench, A3. One recipe. R returns Stick + Sharpened Stone + Cordage. Notes use Stage 1 / 2 / 3; `Phase` is 0 / 1 / 2.
 
@@ -629,6 +630,8 @@ Minigame stages (2026-09-05): ordered `FCraftStage` list on the recipe. Local `0
 A2 MVP recipes: Grind and Twist. Strip follows the PoC. Station / Tie is A3.
 
 A2.3 GrindActive accepted in PIE (2026-09-06). Work frame = AnimRef mesh component. Module defaults kept. WorkRequired authored on the recipe stage. Visible Control Rig pole / elbow-with-wrist is a later polish card.
+
+Craft visibility notify locked 2026-09-16: `UAnimNotify_CraftVisibility` on the FPArms TwoHanded clip. One notify per hand. `EHand` Left/Right. Target HeldItem or Presentation. `bSwapToThis` shows Target and hides the other mesh on that hand. Mirror remaps Left/Right when EngageHand is Left. Stage `bHide*` still apply at stage start; Twist leaves them off and uses notifies.
 
 Success outro locked 2026-09-06 (code later, with §11.1 camera lerp): optional `OutroMontage` on the recipe. Last stage commits first, then `bOutroActive`. Pointer off, look off, craft camera held. Clip end or hold duration restores view. R / damage during outro skip remaining outro. `bInstantComplete` skips. Unset montage = hold + blend.
 
