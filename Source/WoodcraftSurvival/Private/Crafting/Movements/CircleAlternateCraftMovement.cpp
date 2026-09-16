@@ -37,13 +37,28 @@ float UCircleAlternateCraftMovement::EvaluateSlice(FVector2D PointerDelta, FCirc
 	const int32 DeltaSign = (DeltaAngle > 0.f) ? 1 : -1;
 	if (DeltaSign != State.SliceSign) return 0.f;
 
-	const float Accepted = FMath::Abs(DeltaAngle);
 	const float Slice = FMath::Max(SliceRadians, 0.1f);
+	const float Forward = FMath::Clamp(ForwardPortion, 0.05f, 0.95f);
+	const float TurnAt = Slice * Forward;
+	const float SegmentEnd = (State.SliceSign < 0) ? TurnAt : Slice;
+	const float Room = FMath::Max(SegmentEnd - State.SliceAccum, 0.f);
+
+	float Accepted = FMath::Abs(DeltaAngle);
+	if (Accepted > Room) Accepted = Room;
+	if (Accepted <= 0.f) return 0.f;
+
 	State.SliceAccum += Accepted;
-	while (State.SliceAccum >= Slice)
+	if (State.SliceSign < 0)
+	{
+		if (State.SliceAccum >= TurnAt)
+		{
+			State.SliceSign = 1;
+		}
+	}
+	else if (State.SliceAccum >= Slice)
 	{
 		State.SliceAccum -= Slice;
-		State.SliceSign *= -1;
+		State.SliceSign = -1;
 	}
 
 	return Accepted;

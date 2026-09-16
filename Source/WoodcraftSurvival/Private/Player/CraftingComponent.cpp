@@ -1023,10 +1023,9 @@ void UCraftingComponent::TickCircleAlternate(float DeltaTime)
 		if (Session.PlayingMontage)
 		{
 			const float Length = Session.PlayingMontage->GetPlayLength();
+			const float TailEnd = FMath::Max(Length - 0.005f, Session.IntroEndTime);
 			const float Alpha = Twist->GetSliceAlpha(Session.CircleState);
-			const float T = (Session.CircleState.SliceSign < 0)
-				? FMath::Lerp(Session.IntroEndTime, Length, Alpha)
-				: FMath::Lerp(Length, Session.IntroEndTime, Alpha);
+			const float T = FMath::Lerp(Session.IntroEndTime, TailEnd, Alpha);
 			ArmsAnim->Montage_SetPosition(Session.PlayingMontage, T);
 			ArmsAnim->Montage_SetPlayRate(Session.PlayingMontage, 0.f);
 		}
@@ -1041,8 +1040,8 @@ void UCraftingComponent::TickCircleAlternate(float DeltaTime)
 			0.35f,
 			FColor::Cyan,
 			FString::Printf(
-				TEXT("Twist slice %s  a=%.2f  P=%.2f"),
-				Session.CircleState.SliceSign < 0 ? TEXT("CW") : TEXT("CCW"),
+				TEXT("Twist %s  slice=%.2f  P=%.2f"),
+				Session.CircleState.SliceSign < 0 ? TEXT("FWD") : TEXT("RET"),
 				Twist->GetSliceAlpha(Session.CircleState),
 				Session.Progress));
 	}

@@ -15,7 +15,7 @@ struct FCircleAlternateState
 	float LastAngle = 0.f;
 	bool bHasLastAngle = false;
 	float SliceAccum = 0.f;
-	/** First slice is clockwise (−1). Flips after each completed slice. */
+	/** −1 = forward / CW. +1 = return / CCW. Flips at ForwardPortion of the slice. */
 	int32 SliceSign = -1;
 };
 
@@ -32,9 +32,16 @@ public:
 
 	UCircleAlternateCraftMovement();
 
-	/** Radians that complete one slice before the direction flips. */
+	/** Radians for one full slice (forward + return). Default 2π so each half is π at ForwardPortion 0.5. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Twist", meta = (ClampMin = "0.1"))
-	float SliceRadians = 3.141593f;
+	float SliceRadians = 6.283185f;
+
+	/**
+	 * Fraction of SliceRadians that must travel forward / CW before the detector wants the return.
+	 * Return uses (1 − ForwardPortion). 0.5 = even forth and back.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Twist", meta = (ClampMin = "0.05", ClampMax = "0.95"))
+	float ForwardPortion = 0.5f;
 
 	/** Authored circle radius for the virtual pointer cursor. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Twist", meta = (ClampMin = "0.1"))
@@ -52,11 +59,12 @@ public:
 
 	/**
 	 * Integrate PointerDelta into State.Cursor.
-	 * Returns accepted radians in the current slice direction (0 if deadzone or wrong way).
-	 * Wraps SliceAccum and flips SliceSign when a slice completes.
+	 * Returns accepted radians in the current segment direction (0 if deadzone or wrong way).
+	 * Flips SliceSign when SliceAccum crosses ForwardPortion of the slice.
+	 * Wraps SliceAccum and resets to forward when the slice completes.
 	 */
 	float EvaluateSlice(FVector2D PointerDelta, FCircleAlternateState& State) const;
 
-	/** 0–1 through the current slice. */
+	/** 0–1 through the current slice (forward + return). Same value drives the TwoHanded tail, always forward. */
 	float GetSliceAlpha(const FCircleAlternateState& State) const;
 };
