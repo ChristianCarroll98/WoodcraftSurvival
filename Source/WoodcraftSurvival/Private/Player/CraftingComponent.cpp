@@ -1024,7 +1024,7 @@ void UCraftingComponent::TickCircleAlternate(float DeltaTime)
 		{
 			const float Length = Session.PlayingMontage->GetPlayLength();
 			const float TailEnd = FMath::Max(Length - 0.005f, Session.IntroEndTime);
-			const float Alpha = Twist->GetSliceAlpha(Session.CircleState);
+			const float Alpha = Twist->GetArmsAlpha(Session.CircleState);
 			const float T = FMath::Lerp(Session.IntroEndTime, TailEnd, Alpha);
 			ArmsAnim->Montage_SetPosition(Session.PlayingMontage, T);
 			ArmsAnim->Montage_SetPlayRate(Session.PlayingMontage, 0.f);
@@ -1040,9 +1040,10 @@ void UCraftingComponent::TickCircleAlternate(float DeltaTime)
 			0.35f,
 			FColor::Cyan,
 			FString::Printf(
-				TEXT("Twist %s  slice=%.2f  P=%.2f"),
+				TEXT("Twist %s  slice=%.2f  arms=%.2f  P=%.2f"),
 				Session.CircleState.SliceSign < 0 ? TEXT("FWD") : TEXT("RET"),
 				Twist->GetSliceAlpha(Session.CircleState),
+				Twist->GetArmsAlpha(Session.CircleState),
 				Session.Progress));
 	}
 

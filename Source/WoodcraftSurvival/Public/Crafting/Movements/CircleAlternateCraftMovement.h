@@ -15,7 +15,7 @@ struct FCircleAlternateState
 	float LastAngle = 0.f;
 	bool bHasLastAngle = false;
 	float SliceAccum = 0.f;
-	/** −1 = forward / CW. +1 = return / CCW. Flips at ForwardPortion of the slice. */
+	/** −1 = forward / CW. +1 = return / CCW. Flips at half of SliceRadians. */
 	int32 SliceSign = -1;
 };
 
@@ -32,13 +32,13 @@ public:
 
 	UCircleAlternateCraftMovement();
 
-	/** Radians for one full slice (forward + return). Default 2π so each half is π at ForwardPortion 0.5. */
+	/** Radians for one full slice (forward + return). Each direction is half. Default 2π. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Twist", meta = (ClampMin = "0.1"))
 	float SliceRadians = 6.283185f;
 
 	/**
-	 * Fraction of SliceRadians that must travel forward / CW before the detector wants the return.
-	 * Return uses (1 − ForwardPortion). 0.5 = even forth and back.
+	 * Where the TwoHanded tail switches from the CW clip to the CCW clip.
+	 * Work and the mouse flip stay 50 / 50. This is pose only.
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Twist", meta = (ClampMin = "0.05", ClampMax = "0.95"))
 	float ForwardPortion = 0.5f;
@@ -60,11 +60,13 @@ public:
 	/**
 	 * Integrate PointerDelta into State.Cursor.
 	 * Returns accepted radians in the current segment direction (0 if deadzone or wrong way).
-	 * Flips SliceSign when SliceAccum crosses ForwardPortion of the slice.
-	 * Wraps SliceAccum and resets to forward when the slice completes.
+	 * Flips SliceSign at half of SliceRadians. Wraps and resets to forward when the slice completes.
 	 */
 	float EvaluateSlice(FVector2D PointerDelta, FCircleAlternateState& State) const;
 
-	/** 0–1 through the current slice (forward + return). Same value drives the TwoHanded tail, always forward. */
+	/** 0–1 through the current slice by work (0.5 at the direction flip). */
 	float GetSliceAlpha(const FCircleAlternateState& State) const;
+
+	/** 0–1 along the TwoHanded tail. Remaps the 50 / 50 work halves onto ForwardPortion. */
+	float GetArmsAlpha(const FCircleAlternateState& State) const;
 };

@@ -38,8 +38,7 @@ float UCircleAlternateCraftMovement::EvaluateSlice(FVector2D PointerDelta, FCirc
 	if (DeltaSign != State.SliceSign) return 0.f;
 
 	const float Slice = FMath::Max(SliceRadians, 0.1f);
-	const float Forward = FMath::Clamp(ForwardPortion, 0.05f, 0.95f);
-	const float TurnAt = Slice * Forward;
+	const float TurnAt = Slice * 0.5f;
 	const float SegmentEnd = (State.SliceSign < 0) ? TurnAt : Slice;
 	const float Room = FMath::Max(SegmentEnd - State.SliceAccum, 0.f);
 
@@ -67,4 +66,18 @@ float UCircleAlternateCraftMovement::EvaluateSlice(FVector2D PointerDelta, FCirc
 float UCircleAlternateCraftMovement::GetSliceAlpha(const FCircleAlternateState& State) const
 {
 	return FMath::Clamp(State.SliceAccum / FMath::Max(SliceRadians, 0.1f), 0.f, 1.f);
+}
+
+float UCircleAlternateCraftMovement::GetArmsAlpha(const FCircleAlternateState& State) const
+{
+	const float Slice = FMath::Max(SliceRadians, 0.1f);
+	const float WorkTurn = Slice * 0.5f;
+	const float AnimTurn = FMath::Clamp(ForwardPortion, 0.05f, 0.95f);
+	if (State.SliceAccum <= WorkTurn)
+	{
+		return (State.SliceAccum / WorkTurn) * AnimTurn;
+	}
+
+	const float ReturnSpan = FMath::Max(Slice - WorkTurn, 0.1f);
+	return AnimTurn + ((State.SliceAccum - WorkTurn) / ReturnSpan) * (1.f - AnimTurn);
 }
