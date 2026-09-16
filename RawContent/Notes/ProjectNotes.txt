@@ -1,7 +1,7 @@
 Woodcraft Survival Notes
 
 Purpose
-Scratch pad for global reminders and small working notes that do not have a system home. Also lists the current overall Source file structure. Architecture lives in the system docs. Task cards live in Notes/Tasks.txt. Milestone sequence lives in Notes/Roadmap.txt.
+Scratch pad for global reminders and small working notes that do not have a system home. Also lists the current Source folder map. Architecture lives in the system docs. Task cards live in Notes/Tasks.txt. Milestone sequence lives in Notes/Roadmap.txt.
 
 Current tasks: Notes/Tasks.txt
 Call out add/remove in chat so the GitHub board stays synced.
@@ -19,97 +19,24 @@ Where architecture lives
 - Creatures: Notes/CreatureSystem/
 
 
-Source file structure
-Authority: Source/. This list is a snapshot; update it in the same change set that adds, moves, or removes Source files.
-Compile roots: WoodcraftSurvival/Public and WoodcraftSurvival/Private. Includes start at the feature folder (Items/..., Harvestables/..., Crafting/..., Player/..., Core/...), never Public/... or a repo-root path.
+Source folder map
+Authority: Source/. Update this map in the same change set that adds, moves, or removes a Source folder. File add/remove inside an existing folder does not require an edit.
+Compile roots: Source/WoodcraftSurvival/Public and Source/WoodcraftSurvival/Private. Feature folders are mirrored across both. Includes start at the feature folder (Items/..., Harvestables/..., Crafting/..., Player/..., Core/...).
 
 Source/
-- WoodcraftSurvival.Target.cs
-- WoodcraftSurvivalEditor.Target.cs
-- WoodcraftSurvival/
--- WoodcraftSurvival.Build.cs
--- WoodcraftSurvival.h
--- WoodcraftSurvival.cpp
--- Public/
---- Core/
----- WoodcraftTypes.h
----- Damage/
------ DamageType_Blunt.h
------ DamageType_Pierce.h
------ DamageType_Slash.h
----- Interfaces/
------ IDamageable.h
---- Crafting/
----- CraftingRecipeDefinition.h
----- Movements/
------ CraftMovement.h
------ GrindActiveCraftMovement.h
------ CircleAlternateCraftMovement.h
---- Harvestables/
----- HarvestableDefinition.h
----- HarvestableInstance.h
----- HarvestableActor.h
----- HarvestableFactorySubsystem.h
----- Fragments/
------ HarvestableFragment.h
------ CollisionHarvestableFragment.h
------ HealthHarvestableFragment.h
------ YieldHarvestableFragment.h
---- Items/
----- ItemDefinition.h
----- ItemInstance.h
----- ItemActor.h
----- ItemActorInterface.h
----- ItemFactorySubsystem.h
----- Fragments/
------ ItemFragment.h
------ DamageItemFragment.h
------ DurabilityItemFragment.h
------ EquippableItemFragment.h
------ FuelItemFragment.h
------ StackableItemFragment.h
---- Player/
----- WoodcraftCharacter.h
----- HeldItemsComponent.h
----- CraftingComponent.h
----- FPArmsAnimInstance.h
----- AnimNotify_CompletePickup.h
----- AnimNotify_CraftIntroDone.h
----- AnimNotify_CraftVisibility.h
--- Private/
---- Crafting/
----- CraftingRecipeDefinition.cpp
----- Movements/
------ CraftMovement.cpp
------ GrindActiveCraftMovement.cpp
------ CircleAlternateCraftMovement.cpp
---- Harvestables/
----- HarvestableActor.cpp
----- HarvestableInstance.cpp
----- HarvestableFactorySubsystem.cpp
----- Fragments/
------ CollisionHarvestableFragment.cpp
------ HealthHarvestableFragment.cpp
---- Items/
----- ItemDefinition.cpp
----- ItemInstance.cpp
----- ItemActor.cpp
----- ItemFactorySubsystem.cpp
----- InventoryComponent.cpp          // stub; no Public header yet
----- Fragments/
------ DamageItemFragment.cpp
------ DurabilityItemFragment.cpp
------ EquippableItemFragment.cpp
------ FuelItemFragment.cpp
------ StackableItemFragment.cpp
---- Player/
----- WoodcraftCharacter.cpp
----- HeldItemsComponent.cpp
----- CraftingComponent.cpp
----- FPArmsAnimInstance.cpp
----- AnimNotify_CompletePickup.cpp
----- AnimNotify_CraftIntroDone.cpp
----- AnimNotify_CraftVisibility.cpp
+- WoodcraftSurvival.Target.cs / WoodcraftSurvivalEditor.Target.cs — game and editor targets
+- WoodcraftSurvival/ — module (Build.cs, module .h/.cpp)
+-- Public/ / Private/ — headers and implementations
+--- Core/ — shared enums, debug/tune globals (WoodcraftTypes)
+---- Damage/ — Blunt / Pierce / Slash damage-type classes
+---- Interfaces/ — IDamageable
+--- Crafting/ — UCraftingRecipeDefinition (slots, stages, presentations, FindMatches / FindMove)
+---- Movements/ — UCraftMovement base, GrindActive, CircleAlternate
+--- Harvestables/ — Definition / Instance / Actor / FactorySubsystem
+---- Fragments/ — base + Collision / Health / Yield
+--- Items/ — Definition / Instance / Actor / Interface / FactorySubsystem. Private also has InventoryComponent.cpp stub (no Public header yet)
+---- Fragments/ — base + Damage / Durability / Equippable / Fuel / Stackable
+--- Player/ — AWoodcraftCharacter, HeldItemsComponent, CraftingComponent (session), FPArmsAnimInstance, pickup + craft AnimNotifies
 
 
 Content names
@@ -151,3 +78,4 @@ Spline IK + Hook modifiers for a peel that stays glued until tension reaches tha
 
 
 Theory and later work: Roadmap.txt and the system implementation docs.
+

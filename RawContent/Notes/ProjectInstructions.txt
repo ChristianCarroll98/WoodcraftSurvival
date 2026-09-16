@@ -27,7 +27,7 @@ Start here unless I already named a file:
 1. Notes/ProjectVision.txt
    Index for the project. High-level description of each system, plus links to that system's note files. Use it to pick the next notes to open instead of searching the whole Notes tree.
 2. Notes/ProjectNotes.txt
-   Global reminders and working notes with no system home. Also lists the current overall Source file structure.
+   Global reminders and working notes with no system home. Also lists the current Source folder map.
 3. Notes/Tasks.txt
    Current work list (synced to GitHub). Near-term, actionable items only.
 4. Notes/Roadmap.txt
@@ -41,7 +41,7 @@ Folder map
 - Source/WoodcraftSurvival/Private/  Implementations (.cpp)
 
 If design notes and code disagree on behavior or plans, call out the mismatch before changing either.
-Source/ is the authority for file structure. The current tree snapshot for quick reference lives in Notes/ProjectNotes.txt. A mismatch with that snapshot does not block work. When a change set adds, moves, or removes Source files, include an update to that description so it matches Source/.
+Source/ is the authority for file structure. The current Source folder map lives in Notes/ProjectNotes.txt. A mismatch with that map does not block work. When a change set adds, moves, or removes a Source folder, update the ProjectNotes folder map. File add/remove inside an existing folder does not require that edit. Vision FILE STRUCTURE is Content/ (editor assets), not Source/.
 
 ==============================================================================
 3. HOW TO UPDATE NOTES
@@ -58,7 +58,7 @@ Source/ is the authority for file structure. The current tree snapshot for quick
 
 - Source/WoodcraftSurvival/Public and Source/WoodcraftSurvival/Private are the compile roots. Includes are written as if already inside those folders.
 - Start includes with the feature folder (examples: "Items/...", "Harvestables/..."), never "Public/Items/...", "WoodcraftSurvival/Public/Items/...", or a repo-root path.
-- Feature folders change. Source/ is the authority. ProjectNotes.txt also describes that structure — keep the description in the same change set when Source files are added, moved, or removed. Start includes from the current feature folder (examples: "Items/...", "Harvestables/...").
+- Feature folders change. Source/ is the authority. ProjectNotes.txt also describes that folder map — keep it in the same change set when a Source folder is added, moved, or removed. File add/remove inside an existing folder does not require that edit. Start includes from the current feature folder (examples: "Items/...", "Harvestables/...").
 - Follow modern UE 5.8 C++.
 - UPROPERTY / UFUNCTION only for reflection / editor / Blueprint-visible surface. Internal class-only data does not need UPROPERTY.
 - Inline if for early exits and one-line guards.
