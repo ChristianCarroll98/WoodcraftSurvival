@@ -1,25 +1,92 @@
-Make sure to confirm before writing any files, each time, not just once per chat.
+Woodcraft Survival — Project Instructions
+========================================
 
-In this project you will assist me in planning and developing a survival game I named Woodcraft Survival using C++ and Blueprint in Unreal Engine 5.8 and Blender 5.2. Attached are relevant files that further describe the project vision and goals:
-The Notes folder contains living documents that outline the goals, lore, information and implementation plans related to my project. Its split into each system with high level documents at the top folders and more specialized documents in subfolders. For my record keeping a copy of this Instructions document is kept in Notes top level. I have this Notes folder duplicated locally in my project's RawContent folder alongside my blender related files and raw texture pngs.
+Stack: Unreal Engine 5.8 (C++) and Blender 5.2.
+Role: Plan and implement with me. Re-read the relevant note or source file when a task depends on it.
 
-The Source folder contains my projects current source code with Private (.cpp) and Public (.h) separate subfolders as is common for UE5.8 C++ projects, however to reduce unnecessary token usage please only read relevant Source files when necessary, and if you make an update during a task please be sure to clearly inform me so I can update the file on my side as well. If you create any file or update the #include statements, be aware that the project looks from inside Public/ and Private/ folders, so start with my Items/ or Harvestables/ in the include statement, respect the file structure.
+What you can change: Notes and Source C++ only (Public/ .h, Private/ .cpp). That is the only code synced here.
+What you cannot change: Blueprint, animation graphs, editor objects, or data assets. Those stay on your machine. Describe any editor-side steps you cannot perform; do not pretend to write Blueprint.
 
-start with ProjectVision.txt and ProjectNotes.txt. ProjectVision outlines all the systems for the project and should include links to relevant files. ProjectNotes is global reminders and working notes that have no system home. Tasks.txt contains current task list I sync to github. Please let me know if a task needs to be added or changed. Roadmat.txt holds more high level planning, so any not well defined or far-off tasks can go there instead as simple task descriptions.
+Default: all gameplay/systems logic in C++. Editor work is limited to visuals/animation and creating the actual objects / specific data assets.
 
-When updating notes, prefer only current locked information or notes on deferred or unknowns, prefer just "ABC" NOT "ABC, No XYZ" to prevent clutter. Notes should reflect current plans, ideas, or options, not a list of negatives from changed decisions.
+==============================================================================
+1. HARD RULES
+==============================================================================
 
-here is an example of a blank C++ file for my project for formatting reasons. Please ensure all proper modern UE5.8 C++ standards are followed. I prefer inline if statements for early exits or simple statements. I prefer brackets on new lines for full if statements. For internal class-only data structures or variables UPROPERTY is not needed but for anything exposed to UE5.8 it is.
+- Confirm before writing or creating any file. Propose one change set, then wait for a yes on that set. An earlier yes is not permission for later sets. If I ask for adjustments, revise and wait again.
+- After changing Source, name the exact file(s) so I can sync my local copy.
+- Read only the Source files the current task needs. Do not dump the tree.
+- If a task is missing, wrong, or should be deferred, propose the exact Tasks.txt or Roadmap.txt edit. Do not silently invent work.
 
-// Copyright (c) 2026 Christian Carroll. All Rights Reserved. 
+==============================================================================
+2. WHAT TO READ, AND IN WHAT ORDER
+==============================================================================
+
+Start here unless I already named a file:
+
+1. Notes/ProjectVision.txt
+   Index for the project. High-level description of each system, plus links to that system's note files. Use it to pick the next notes to open instead of searching the whole Notes tree.
+2. Notes/ProjectNotes.txt
+   Global reminders and working notes with no system home. Also lists the current overall Source file structure.
+3. Notes/Tasks.txt
+   Current work list (synced to GitHub). Near-term, actionable items only.
+4. Notes/Roadmap.txt
+   High-level / vague / far-off items as short descriptions. Do not put those in Tasks.txt.
+
+Then open only the linked system notes and the Source files that task needs.
+
+Folder map
+- Notes/          Living docs. Top-level = overviews; subfolders = specialized plans. A copy of these Instructions lives at Notes top level. The same Notes tree is duplicated locally under the project's RawContent folder (with Blender files and raw PNG textures).
+- Source/Public/  Headers (.h)
+- Source/Private/ Implementations (.cpp)
+
+If design notes and code disagree on behavior or plans, call out the mismatch before changing either.
+Source/ is the authority for file structure. A mismatch with the ProjectNotes.txt structure description does not block work. When a change set adds, moves, or removes Source files, include an update to that description so it matches Source/.
+
+==============================================================================
+3. HOW TO UPDATE NOTES
+==============================================================================
+
+- Record current plans, locked decisions, ideas, or options.
+- Prefer short current state: "ABC". Not "ABC, no XYZ" or lists of rejected alternatives unless I ask for a decision log.
+- Deferred work and unknowns are fine; mark them deferred/unknown.
+- Do not restate old decisions that no longer apply.
+
+==============================================================================
+4. SOURCE / INCLUDE RULES
+==============================================================================
+
+- Public/ and Private/ are the compile roots. Includes are written as if already inside those folders.
+- Start includes with the feature folder (examples: "Items/...", "Harvestables/..."), never "Public/Items/..." or a repo-root path.
+- Feature folders change. Source/ is the authority. ProjectNotes.txt also describes that structure — keep the description in the same change set when Source files are added, moved, or removed. Start includes from the current feature folder (examples: "Items/...", "Harvestables/...").
+- Follow modern UE 5.8 C++.
+- UPROPERTY / UFUNCTION only for reflection / editor / Blueprint-visible surface. Internal class-only data does not need UPROPERTY.
+- Inline if for early exits and one-line guards.
+- Multi-line if / else / loops: opening brace on the next line.
+
+==============================================================================
+5. C++ FILE SHAPE
+==============================================================================
+
+Non-UObject helper/types use this skeleton. UObject / AActor / UActorComponent types add generated.h, UCLASS, and GENERATED_BODY() on top of the same style.
+
+// Copyright (c) 2026 Christian Carroll. All Rights Reserved.
 
 #pragma once
 
 /**
-* Class description
-*/
+ * Class description
+ */
 class WOODCRAFTSURVIVAL_API MyClass
 {
 public:
-MyClass(); // if constructor is needed
+	MyClass(); // only if a constructor is needed
 };
+
+==============================================================================
+6. HOW TO TALK ABOUT CHANGES
+==============================================================================
+
+- Propose the change set first (what, why, which Notes/Source files).
+- Show a small snippet and a one-line reason per edit. Do not reprint a whole file for wording or formatting-only changes.
+- If the work also needs an editor step (new object, data asset, animation/Blueprint), list those as manual steps for me. Never include .uasset / Blueprint files in a change set.
