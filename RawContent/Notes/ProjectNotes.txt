@@ -20,23 +20,23 @@ Where architecture lives
 
 
 Source folder map
-Authority: Source/. Update this map in the same change set that adds, moves, or removes a Source folder. File add/remove inside an existing folder does not require an edit.
-Compile roots: Source/WoodcraftSurvival/Public and Source/WoodcraftSurvival/Private. Feature folders are mirrored across both. Includes start at the feature folder (Items/..., Harvestables/..., Crafting/..., Player/..., Core/...).
+Authority: Source/. Update this map when a Source folder is added, moved, or removed. File add/remove inside an existing folder does not require an edit unless the folder’s role changes.
+Compile roots: Source/WoodcraftSurvival/Public and Private. Feature folders are mirrored. .h in Public, .cpp in Private. Header-only types stay in Public. Includes start at the feature folder.
 
 Source/
-- WoodcraftSurvival.Target.cs / WoodcraftSurvivalEditor.Target.cs — game and editor targets
-- WoodcraftSurvival/ — module (Build.cs, module .h/.cpp)
--- Public/ / Private/ — headers and implementations
---- Core/ — shared enums, debug/tune globals (WoodcraftTypes)
----- Damage/ — Blunt / Pierce / Slash damage-type classes
----- Interfaces/ — IDamageable
---- Crafting/ — UCraftingRecipeDefinition (slots, stages, presentations, FindMatches / FindMove)
----- Movements/ — UCraftMovement base, GrindActive, CircleAlternate
---- Harvestables/ — Definition / Instance / Actor / FactorySubsystem
----- Fragments/ — base + Collision / Health / Yield
---- Items/ — Definition / Instance / Actor / Interface / FactorySubsystem. Private also has InventoryComponent.cpp stub (no Public header yet)
----- Fragments/ — base + Damage / Durability / Equippable / Fuel / Stackable
---- Player/ — AWoodcraftCharacter, HeldItemsComponent, CraftingComponent (session), FPArmsAnimInstance, pickup + craft AnimNotifies
+- WoodcraftSurvival.Target.cs, WoodcraftSurvivalEditor.Target.cs — game / editor targets
+- WoodcraftSurvival/ — game module (WoodcraftSurvival.Build.cs, WoodcraftSurvival.h, WoodcraftSurvival.cpp)
+-- Public/ + Private/ — headers and implementations
+--- Core/ — shared types multiple features include (WoodcraftTypes.h: enums, debug bools, combat tune). Header-only.
+---- Damage/ — UDamageType subclasses (DamageType_Blunt, DamageType_Pierce, DamageType_Slash). Header-only.
+---- Interfaces/ — cross-feature interfaces (IDamageable). Header-only.
+--- Crafting/ — recipe DA type, not the live session (CraftingRecipeDefinition: slots, stages, presentations, FindMatches / FindMove)
+---- Movements/ — minigame interpreters (CraftMovement, GrindActiveCraftMovement, CircleAlternateCraftMovement)
+--- Harvestables/ — standing world resources (HarvestableDefinition, HarvestableInstance, HarvestableActor, HarvestableFactorySubsystem)
+---- Fragments/ — harvestable fragments (HarvestableFragment, CollisionHarvestableFragment, HealthHarvestableFragment, YieldHarvestableFragment)
+--- Items/ — held or world items (ItemDefinition, ItemInstance, ItemActor, ItemActorInterface, ItemFactorySubsystem). Private-only stub: InventoryComponent.cpp (no Public header yet).
+---- Fragments/ — item fragments (ItemFragment, DamageItemFragment, DurabilityItemFragment, EquippableItemFragment, FuelItemFragment, StackableItemFragment)
+--- Player/ — pawn-side play (WoodcraftCharacter, HeldItemsComponent, CraftingComponent session, FPArmsAnimInstance, AnimNotify_CompletePickup, AnimNotify_CraftIntroDone, AnimNotify_CraftVisibility)
 
 
 Content names
