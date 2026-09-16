@@ -167,6 +167,7 @@ Live-item crafts (Grind, Tie Split working hand) keep per-arm Neutral or brace p
 Stage arm motion plays the current `FCraftStage::Montage` on AnimRef into slot `TwoHanded`:
 
 - Intro at the front. `UAnimNotify_CraftIntroDone` on this clip only reports montage seconds to `UCraftingComponent` and enables the move. Auto Blend Out off so the pose stays in the slot until `StopStageMontage`.
+- `UAnimNotify_CraftVisibility` on the same clip. One notify per hand. `Target` HeldItem or Presentation. Hide / show, or `bSwapToThis` (Target on, other mesh on that hand off). Mirror remaps Left/Right when EngageHand is Left.
 - After intro, seek `lerp(IntroEndTime, ArmsLength, Progress)` when `bProgressDrivesMontage`. Twist leaves that flag false and writes position from slices.
 - Stage `Presentations` spawn at `FCraftPresentation::Anchor`. During intro they seek to the FPArms playhead. After intro they sample Progress (`lerp(IntroEndTime, OwnLength, Progress)` or morph weights). A presentation with no montage holds its spawn pose.
 - Stop the slot on teardown or phase change. After last-stage commit, recipe `OutroMontage` plays into the same slot when that card ships.
@@ -208,4 +209,4 @@ Hybrid stages (Tie Stage 1 Split, Stage 2 Seat): two-hand clip on AnimRef, Visib
 
 ---
 
-*Locked 2026-08-15. Updated 2026-08-26 with pre-drop socket-snap ReleasePose. Updated 2026-09-03 with TwoHanded slot after L/R combine. Updated 2026-09-05 with stage clocks / IntroDone.*
+*Locked 2026-08-15. Updated 2026-08-26 with pre-drop socket-snap ReleasePose. Updated 2026-09-03 with TwoHanded slot after L/R combine. Updated 2026-09-05 with stage clocks / IntroDone. Updated 2026-09-16 with CraftVisibility notify.*

@@ -174,6 +174,7 @@ A2 / MVP file layout:
 - `Public/Player/CraftingComponent.h` + `Private/Player/CraftingComponent.cpp` (player-only, same folder as HeldItems)
 - Crafting enums in `Public/Core/WoodcraftTypes.h`
 - `Public/Player/AnimNotify_CraftIntroDone.h` + matching `.cpp`
+- `Public/Player/AnimNotify_CraftVisibility.h` + matching `.cpp`
 - `AWoodcraftCharacter` creates the component as a default subobject
 - Content: `DA_Recipe_*` next to the primary output item.
 
@@ -362,7 +363,7 @@ HeldItems craft API:
 
 Swing orientation and collision damage stay off for the whole session. Player BP gates extend on `IsSessionActive()`. Start requires both hands Neutral. Start fails if the recipe has `Stages.Num() < 1`.
 
-Stage change: `EndCraftMotion`, stop the previous TwoHanded montage, apply the new stage’s grip-IK bools and hides, spawn that stage’s `Presentations`, play that stage’s arms montage from 0. Intro plays with input off. `UAnimNotify_CraftIntroDone` on the FPArms clip (only) reports montage seconds and enables the stage’s move. Montage end with no notify also ends the intro. Auto Blend Out off on stage montages.
+Stage change: `EndCraftMotion`, stop the previous TwoHanded montage, apply the new stage’s grip-IK bools and hides, spawn that stage’s `Presentations`, play that stage’s arms montage from 0. Intro plays with input off. `UAnimNotify_CraftIntroDone` on the FPArms clip (only) reports montage seconds and enables the stage’s move. Montage end with no notify also ends the intro. Auto Blend Out off on stage montages. `UAnimNotify_CraftVisibility` on the same clip hides / shows / swaps a held item or presentation at an authored frame. One notify per hand. `EHand` Left/Right; do not add Both. `Target` is HeldItem or Presentation. `bSwapToThis` makes Target visible and hides the other mesh on that hand. Mirror remaps Left/Right when `EngageHand` is Left. Stage `bHide*` flags still apply at stage start; leave them off when the notify chooses the frame.
 
 Clocks:
 
@@ -406,7 +407,7 @@ Each `FCraftPresentation` spawns at its `Anchor`. Collision and Physics Control 
 
 Empty `Presentations` = live bound item meshes (A2 Grind). Non-empty = spawn those SKMs. Montage vs morph targets is how the SKM is authored. Morph sample and channel names live on that presentation.
 
-Hide flags are per stage and hide live item renders: `bHideLeft` / `bHideRight` / `bHideStation`. Twist hides left and right. Grind shows both stones. Tie hides the slotted Stick the whole session, hides Cordage on Stages 1–2, hides the live stone on Stage 3.
+Hide flags are per stage and hide live item renders at stage start: `bHideLeft` / `bHideRight` / `bHideStation`. Timed hides use `UAnimNotify_CraftVisibility` on the FPArms clip instead. Twist leaves stage hide flags off and hides each fiber when that hand’s notify fires. Grind shows both stones. Tie hides the slotted Stick the whole session, hides Cordage on Stages 1–2, hides the live stone on Stage 3.
 
 `FCraftStage::Presentations` is the mesh list for that stage. Twist: one fiber SKM, `ArmsPivot`. Grind workpiece (shippable): `Secondary`. Tie Split / Seat / Wrap SKMs: `Station`. Same SKM asset may repeat on a later stage with a different montage.
 
@@ -467,7 +468,7 @@ Engage is per movement class. GrindActive is always in contact. GrindPassive cli
 - `StrokeDistance` is a grind-cue interval.
 - A2: empty Presentations. Two cobbles the whole session. R / damage returns both stones. Success consumes both, spawns Sharpened Stone into the primary hand.
 
-**Twist** — one stage, `UCircleAlternateCraftMovement`, hands, both grip IK off, `bHideLeft` + `bHideRight`. `DA_Item_PlantFiber` + `DA_Item_PlantFiber` → `DA_Item_Cordage`.
+**Twist** — one stage, `UCircleAlternateCraftMovement`, hands, both grip IK off. `DA_Item_PlantFiber` + `DA_Item_PlantFiber` → `DA_Item_Cordage`. Stage hide flags off. Two `UAnimNotify_CraftVisibility` rows on the arms clip hide the held fibers at the authored frames (`Target` HeldItem). `SwapToThis` Presentation on those same hands when the fiber SKMs exist.
 
 - One fiber presentation SKM at AnimRef / ArmsPivot: Y at the left pinch, two loose plies toward the working fingers, finished two-ply growing out the other side of the pinch as Progress goes `0 → 1`.
 - Both hands planted, strengths near-max. Items stay put. Mouse does not travel a WeaponBone.
@@ -664,7 +665,8 @@ A2.3 Grind
 - Interpreter `FindMove<T>(Phase)` (Phase stays 0)
 
 A2.4 Twist
-- Presentation list on the Twist stage. Hide both fibers
+- Presentation list on the Twist stage
+- Visibility notify hides each held fiber at an authored frame; SwapToThis Presentation when the SKM exists. Stage hide flags off.
 - Stage montage into AnimRef `TwoHanded` slot; arms position from slice; fiber SKM from Progress
 
 Strip after that PoC plays (one stage, stalk + Unarmed → Plant Fiber only).

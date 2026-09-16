@@ -97,7 +97,7 @@ Status: In Progress
 Blocking: GrabPull strip
 Blocked By: Crafting session + cancel; Ground recipe commit; Twist presentation mesh; Minigame stage list; Recipe owns stages
 Description:
-A2.4. One-stage. Presentation SKM from the Twist stage list, Anchor ArmsPivot. FindMove<UCircleAlternateCraftMovement>(Phase). Opposite-direction circle slices as the mouse detector, bHideLeft + bHideRight. Both grip IK off. Play the stage montage into AnimRef TwoHanded slot; Montage_SetPosition from slice. Fiber presentation samples Progress. Destroy presentations, stop slot, unhide leftovers on session end. Success consumes both fibers and auto-equips DA_Item_Cordage. Placeholder SKM is enough to start; Twist presentation mesh card can stay art-follow.
+A2.4. One-stage. Presentation SKM from the Twist stage list, Anchor ArmsPivot. FindMove<UCircleAlternateCraftMovement>(Phase). Opposite-direction circle slices as the mouse detector. Stage hide flags off; UAnimNotify_CraftVisibility hides each held fiber at an authored frame. Both grip IK off. Play the stage montage into AnimRef TwoHanded slot; Montage_SetPosition from slice. Fiber presentation samples Progress. Destroy presentations, stop slot, unhide leftovers on session end. Success consumes both fibers and auto-equips DA_Item_Cordage. Placeholder SKM is enough to start; Twist presentation mesh card can stay art-follow.
 
 Title: Twist presentation mesh
 Size: S

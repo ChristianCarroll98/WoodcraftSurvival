@@ -111,6 +111,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Crafting")
 	void NotifyCraftIntroDone(float MontagePosition);
 
+	/** FPArms visibility notify. Hand None is ignored. Mirror remaps Left/Right when EngageHand is Left. */
+	UFUNCTION(BlueprintCallable, Category = "Crafting")
+	void NotifyCraftVisibility(EHand Hand, ECraftVisibilityTarget Target, bool bVisible, bool bSwapToThis);
+
+
 	/** Last stage commits. Else Phase++ and local Progress resets. */
 	UFUNCTION(BlueprintCallable, Category = "Crafting")
 	void CompleteCurrentStage();
@@ -159,8 +164,11 @@ private:
 	void RestoreBoundItemVisibility();
 	void EndCraftMotionBothHands();
 	void SetItemRenderHidden(AItemActor* Item, bool bHidden) const;
+	void SetPresentationRenderHidden(bool bHidden) const;
+	EHand ResolveVisibilityHand(EHand Hand) const;
 	EHand GetSecondaryHand() const;
 	AItemActor* GetBoundActor(EHand Hand) const;
+
 
 	UPROPERTY()
 	TObjectPtr<UHeldItemsComponent> HeldItems;

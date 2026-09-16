@@ -115,6 +115,14 @@ enum class ECraftPresentationAnchor : uint8
 	Station		UMETA(DisplayName = "Station Socket"),
 };
 
+/** Mesh a craft visibility notify addresses. */
+UENUM(BlueprintType)
+enum class ECraftVisibilityTarget : uint8
+{
+	HeldItem		UMETA(DisplayName = "Held Item"),
+	Presentation	UMETA(DisplayName = "Presentation"),
+};
+
 /** How morph weights are sampled from progress. */
 UENUM(BlueprintType)
 enum class ECraftingMorphSampleMode : uint8

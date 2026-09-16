@@ -18,6 +18,7 @@
 #include "Animation/AnimMontage.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PrimitiveComponent.h"
 #include "DrawDebugHelpers.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -424,6 +425,46 @@ void UCraftingComponent::NotifyCraftIntroDone(float MontagePosition)
 	UpdateDebugPrompt();
 }
 
+void UCraftingComponent::NotifyCraftVisibility(EHand Hand, ECraftVisibilityTarget Target, bool bVisible, bool bSwapToThis)
+{
+	if (!IsSessionActive()) return;
+
+	const EHand ResolvedHand = ResolveVisibilityHand(Hand);
+	if (ResolvedHand == EHand::None) return;
+
+	const bool bShowTarget = bSwapToThis ? true : bVisible;
+	if (Target == ECraftVisibilityTarget::HeldItem)
+	{
+		SetItemRenderHidden(GetBoundActor(ResolvedHand), !bShowTarget);
+		if (bSwapToThis)
+		{
+			SetPresentationRenderHidden(true);
+		}
+	}
+	else
+	{
+		SetPresentationRenderHidden(!bShowTarget);
+		if (bSwapToThis)
+		{
+			SetItemRenderHidden(GetBoundActor(ResolvedHand), true);
+		}
+	}
+
+	if (GbDebugCraft && GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(
+			-1,
+			4.f,
+			FColor::Cyan,
+			FString::Printf(
+				TEXT("Craft vis %s %s %s%s"),
+				ResolvedHand == EHand::Left ? TEXT("L") : TEXT("R"),
+				Target == ECraftVisibilityTarget::Presentation ? TEXT("Pres") : TEXT("Held"),
+				bShowTarget ? TEXT("Show") : TEXT("Hide"),
+				bSwapToThis ? TEXT(" Swap") : TEXT("")));
+	}
+}
+
 void UCraftingComponent::CompleteCurrentStage()
 {
 	if (!IsSessionActive() || !Session.Recipe) return;
@@ -793,6 +834,28 @@ void UCraftingComponent::SetItemRenderHidden(AItemActor* Item, bool bHidden) con
 	{
 		Secondary->SetHiddenInGame(bHidden);
 	}
+}
+
+void UCraftingComponent::SetPresentationRenderHidden(bool bHidden) const
+{
+	if (!Session.Presentation) return;
+
+	TArray<UPrimitiveComponent*> Primitives;
+	Session.Presentation->GetComponents<UPrimitiveComponent>(Primitives);
+	for (UPrimitiveComponent* Primitive : Primitives)
+	{
+		if (Primitive)
+		{
+			Primitive->SetHiddenInGame(bHidden);
+		}
+	}
+}
+
+EHand UCraftingComponent::ResolveVisibilityHand(EHand Hand) const
+{
+	if (Hand == EHand::None) return EHand::None;
+	if (Session.EngageHand != EHand::Left) return Hand;
+	return (Hand == EHand::Left) ? EHand::Right : EHand::Left;
 }
 
 void UCraftingComponent::EndCraftMotionBothHands()
