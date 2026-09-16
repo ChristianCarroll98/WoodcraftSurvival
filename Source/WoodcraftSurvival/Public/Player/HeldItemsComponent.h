@@ -49,9 +49,6 @@ struct FHandState
 	/** Whether this hand is in the extended (strike-ready) pose. */
 	bool bExtended = false;
 
-	/** Visible Control Rig two-bone IK for this hand. Default on. */
-	bool bGripIK = true;
-
 	/**
 	 * Linear velocity of the held item’s primary mesh from the previous tick.
 	 * Used by incidence so we measure the pre-bounce swing direction instead of the rebound.
@@ -253,6 +250,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Configuration|RunTime|Physics")
 	TObjectPtr<USkeletalMeshComponent> AnimRefMesh;
 
+	/** Visible Control Rig two-bone IK. Written by crafting. Default on. */
+	UPROPERTY(BlueprintReadOnly, Category = "CoreAPI")
+	bool bGripIKLeft = true;
+
+	UPROPERTY(BlueprintReadOnly, Category = "CoreAPI")
+	bool bGripIKRight = true;
+
 
 	// ---------- Core API ----------
 
@@ -271,13 +275,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "CoreAPI")
 	EHand GetIsHoldingTwoHanded() const;
 
-	/** Returns both grip transforms and whether Visible Control Rig IK is on for each hand. */
+	/** Returns both grip transforms, then whether Visible Control Rig IK is on for each hand. */
 	UFUNCTION(BlueprintCallable, Category = "CoreAPI", meta = (DisplayName = "Get Grip Transforms"))
 	void GetGripTransforms(
-		FTransform& GripTransformLeft,
-		bool& bGripIKLeft,
-		FTransform& GripTransformRight,
-		bool& bGripIKRight) const;
+		FTransform& OutGripTransformLeft,
+		FTransform& OutGripTransformRight,
+		bool& bOutGripIKLeft,
+		bool& bOutGripIKRight) const;
 
 	/** Completes the pickup animation for the specified hand. */
 	UFUNCTION(BlueprintCallable, Category = "CoreAPI")
@@ -365,6 +369,8 @@ public:
 	void EndCraftMotion(EHand Hand);
 	bool IsCraftMotionActive(EHand Hand) const;
 	void SetGripIKEnabled(EHand Hand, bool bEnabled);
+
+	UFUNCTION(BlueprintPure, Category = "CoreAPI")
 	bool IsGripIKEnabled(EHand Hand) const;
 
 
